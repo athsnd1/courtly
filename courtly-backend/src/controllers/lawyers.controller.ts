@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { getLawyers } from "../services/lawyers.service";
+import { getLawyers } from "../services/lawyers.service.js";
 import { getAuth } from "@clerk/express";
 
 export async function getLawyersController (req: Request, res: Response) {

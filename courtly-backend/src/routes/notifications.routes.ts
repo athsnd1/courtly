@@ -1,7 +1,7 @@
 import express from "express";
-import * as NotifController from "../controllers/notifications.controller";
-import { validateNotifStatus } from "../middleware/notif.middleware";
-import { notifStatusSchema } from "../validators/notif.validator";
+import * as NotifController from "../controllers/notifications.controller.js";
+import { validateNotifStatus } from "../middleware/notif.middleware.js";
+import { notifStatusSchema } from "../validators/notif.validator.js";
 
 const router = express.Router();
 

@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { z, type ZodSchema } from "zod";
-import { noteSchema } from "../validators/note.validator";
+import { noteSchema } from "../validators/note.validator.js";
 
 
 export function validateNote (schema: ZodSchema) {

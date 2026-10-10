@@ -1,10 +1,10 @@
 import { Redis } from "ioredis";
-import logger from './logger.config';
+import logger from './logger.config.js';
 
 const REDIS_PORT = Number(process.env.REDIS_PORT) || 6379;
 
 export const redis = new Redis({
-    host: "localhost",
+    host: process.env.REDIS_HOST || "localhost",
     port: REDIS_PORT,
     maxRetriesPerRequest: null
 });

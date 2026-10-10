@@ -1,6 +1,6 @@
-import { resend } from "../config/resend.config";
-import { emailTemplate } from "../templates/emailTemplate";
-import { taskAssignedEmail } from "../templates/taskEmailTemplate";
+import { resend } from "../config/resend.config.js";
+import { emailTemplate } from "../templates/emailTemplate.js";
+import { taskAssignedEmail } from "../templates/taskEmailTemplate.js";
 
 
 export async function sendTaskEmail (to: string, caseName: string) {

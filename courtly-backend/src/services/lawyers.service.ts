@@ -1,5 +1,4 @@
-import logger from "../config/logger.config";
-import prisma from "../config/prisma.config";
+import prisma from "../config/prisma.config.js";
 
 
 export async function getLawyers (userId: string, orgId: string, search?: string) {

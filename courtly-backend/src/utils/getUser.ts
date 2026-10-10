@@ -1,4 +1,4 @@
-import prisma from "../config/prisma.config";
+import prisma from "../config/prisma.config.js";
 
 
 export async function getUser (clerkUserId: string) {

@@ -1,10 +1,10 @@
 import { CaseStatus, NoteVisibility, TaskStatus } from "@prisma/client";
-import prisma from "../config/prisma.config";
-import supabase from "../config/supabase.config";
-import { CaseSchemaType } from "../validators/case.validator";
-import { TaskSchemaType } from "../validators/task.validator";
-import { HearingData } from "../validators/hearing.validator";
-import * as NotifService from "./notifications.service";
+import prisma from "../config/prisma.config.js";
+import supabase from "../config/supabase.config.js";
+import { CaseSchemaType } from "../validators/case.validator.js";
+import { TaskSchemaType } from "../validators/task.validator.js";
+import { HearingData } from "../validators/hearing.validator.js";
+import * as NotifService from "./notifications.service.js";
 
 
 export async function createCase (clerkUserId: string, clerkOrgId: string, caseData: CaseSchemaType) {

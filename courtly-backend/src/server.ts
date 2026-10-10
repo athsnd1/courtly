@@ -1,6 +1,6 @@
-import app from "./app";
+import app from "./app.js";
 import dotenv from "dotenv";
-import logger from "./config/logger.config";
+import logger from "./config/logger.config.js";
 
 dotenv.config();
 

@@ -1,7 +1,7 @@
 import { Worker } from "bullmq";
-import { redis } from "../config/redis.config";
-import { sendEmail, sendTaskEmail } from "../services/email.service";
-import logger from "../config/logger.config";
+import { redis } from "../config/redis.config.js";
+import { sendEmail, sendTaskEmail } from "../services/email.service.js";
+import logger from "../config/logger.config.js";
 
 const emailWorker = new Worker(
     "email", 

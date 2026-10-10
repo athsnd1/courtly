@@ -1,7 +1,6 @@
 import axios from "axios";
-import logger from "../config/logger.config";
-import prisma from "../config/prisma.config";
-import { getOrg } from "../utils/getOrg";
+import prisma from "../config/prisma.config.js";
+import { getOrg } from "../utils/getOrg.js";
 
 export async function handleSub (subData: { email: string, orgId: string }) {
 

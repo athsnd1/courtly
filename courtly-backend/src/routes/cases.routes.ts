@@ -1,13 +1,13 @@
 import express from "express";
-import { validate } from "../middleware/validate.middleware";
-import { CaseSchema } from "../validators/case.validator";
-import * as CasesController from "../controllers/cases.controller";
-import { validateNote } from "../middleware/note.middleware";
-import { noteSchema } from "../validators/note.validator";
-import { validateTask } from "../middleware/task.middleware";
-import { taskSchema } from "../validators/task.validator";
-import { validateHearing } from "../middleware/hearing.middleware";
-import { hearingSchema } from "../validators/hearing.validator";
+import { validate } from "../middleware/validate.middleware.js";
+import { CaseSchema } from "../validators/case.validator.js";
+import * as CasesController from "../controllers/cases.controller.js";
+import { validateNote } from "../middleware/note.middleware.js";
+import { noteSchema } from "../validators/note.validator.js";
+import { validateTask } from "../middleware/task.middleware.js";
+import { taskSchema } from "../validators/task.validator.js";
+import { validateHearing } from "../middleware/hearing.middleware.js";
+import { hearingSchema } from "../validators/hearing.validator.js";
 
 const router = express.Router();
 

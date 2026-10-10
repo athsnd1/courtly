@@ -1,7 +1,7 @@
 import { getAuth } from "@clerk/express";
 import type { NextFunction, Request, Response } from "express";
-import prisma from "../config/prisma.config";
-import { getOrg } from "../utils/getOrg";
+import prisma from "../config/prisma.config.js";
+import { getOrg } from "../utils/getOrg.js";
 
 
 export async function requirePro (req: Request, res: Response, next: NextFunction) {

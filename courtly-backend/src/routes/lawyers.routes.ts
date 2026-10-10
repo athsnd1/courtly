@@ -1,5 +1,5 @@
 import express from "express";
-import { getLawyersController } from "../controllers/lawyers.controller";
+import { getLawyersController } from "../controllers/lawyers.controller.js";
 
 const router = express.Router();
 

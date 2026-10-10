@@ -1,7 +1,7 @@
 import { getAuth } from "@clerk/express";
 import type { Request, Response } from "express";
-import * as NotifService from "../services/notifications.service";
-import { addClient, removeClient } from "../utils/notificationSSE";
+import * as NotifService from "../services/notifications.service.js";
+import { addClient, removeClient } from "../utils/notificationSSE.js";
 
 export async function getNotificationsController (req: Request, res: Response) {
 

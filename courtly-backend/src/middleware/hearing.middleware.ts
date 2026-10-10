@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { z, type ZodSchema } from "zod";
-import { hearingSchema } from "../validators/hearing.validator";
+import { hearingSchema } from "../validators/hearing.validator.js";
 
 
 export function validateHearing (schema: ZodSchema) {

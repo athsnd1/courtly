@@ -1,7 +1,7 @@
 import { verifyWebhook } from "@clerk/express/webhooks";
 import express from "express";
-import * as WebhookService from "../services/webhooks.service";
-import logger from "../config/logger.config";
+import * as WebhookService from "../services/webhooks.service.js";
+import logger from "../config/logger.config.js";
 import crypto from "crypto";
 
 const router = express.Router();

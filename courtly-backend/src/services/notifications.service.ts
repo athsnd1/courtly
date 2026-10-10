@@ -1,9 +1,9 @@
 import { NotificationType } from "@prisma/client";
-import prisma from "../config/prisma.config";
-import { getUser } from "../utils/getUser";
-import { getCaseFromId } from "../utils/getCaseFromId";
-import { sendNotifications } from "../utils/notificationSSE";
-import { emailQueue } from '../queues/email.queue';
+import prisma from "../config/prisma.config.js";
+import { getUser } from "../utils/getUser.js";
+import { getCaseFromId } from "../utils/getCaseFromId.js";
+import { sendNotifications } from "../utils/notificationSSE.js";
+import { emailQueue } from '../queues/email.queue.js';
 
 
 

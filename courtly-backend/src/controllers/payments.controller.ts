@@ -1,7 +1,7 @@
 import { getAuth } from "@clerk/express";
 import type { Request, Response } from "express";
-import { getUser } from "../utils/getUser";
-import * as PaymentsService from "../services/payments.service";
+import { getUser } from "../utils/getUser.js";
+import * as PaymentsService from "../services/payments.service.js";
 
 
 export async function handleSubController (req: Request, res: Response) {
