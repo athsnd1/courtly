@@ -8,6 +8,7 @@ import { validateTask } from "../middleware/task.middleware.js";
 import { taskSchema } from "../validators/task.validator.js";
 import { validateHearing } from "../middleware/hearing.middleware.js";
 import { hearingSchema } from "../validators/hearing.validator.js";
+import { requirePro } from "../middleware/subscription.middleware.js";
 
 const router = express.Router();
 
@@ -16,7 +17,7 @@ router.post("/", validate(CaseSchema), CasesController.createCaseController);
 // Static GET routes first
 router.get("/", CasesController.getAllCasesController);
 router.get("/documents", CasesController.getAllDocsController);
-router.get("/activities", CasesController.getCaseActivitiesController);
+router.get("/activities", requirePro, CasesController.getCaseActivitiesController);
 router.get("/tasks", CasesController.getCaseTasksController);
 router.get("/hearings", CasesController.getHearingsController);
 router.get("/data", CasesController.getDataController);

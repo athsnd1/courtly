@@ -6,7 +6,7 @@ import { getOrg } from "../utils/getOrg.js";
 
 export async function requirePro (req: Request, res: Response, next: NextFunction) {
 
-    const { orgId } = getAuth(req.body);
+    const { orgId } = getAuth(req);
 
     const org = await getOrg(orgId as string);
 

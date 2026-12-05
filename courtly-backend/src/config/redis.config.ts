@@ -1,13 +1,11 @@
 import { Redis } from "ioredis";
 import logger from './logger.config.js';
 
-const REDIS_PORT = Number(process.env.REDIS_PORT) || 6379;
 
-export const redis = new Redis({
-    host: process.env.REDIS_HOST || "localhost",
-    port: REDIS_PORT,
-    maxRetriesPerRequest: null
-});
+export const redis = new Redis(
+    process.env.REDIS_URL || "redis://localhost:6379",
+    { maxRetriesPerRequest: null }
+);
 
 redis.on("connect", () => {
     logger.info("Connected to Redis server");
