@@ -18,6 +18,7 @@
     "@supabase/supabase-js": "^2.115.0",
     "axios": "^1.20.0",
     "bullmq": "^6.3.8",
+    "concurrently": "^10.1.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
