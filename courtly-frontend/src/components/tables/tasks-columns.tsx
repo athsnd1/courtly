@@ -4,7 +4,8 @@ import type { ColumnDef } from "@tanstack/react-table";
 
 const TaskStatusColors = {
     TODO: "bg-pending-bg text-pending shrink-0 py-1 px-2 rounded-full font-jet text-xs border-1 border-pending",
-    COMPLETED: "bg-active-bg text-active shrink-0 py-1 px-2 rounded-full font-jet text-xs border-1 border-active"
+    COMPLETED: "bg-active-bg text-active shrink-0 py-1 px-2 rounded-full font-jet text-xs border-1 border-active",
+    IN_PROGRESS: "bg-blue-50 text-blue-600 shrink-0 py-1 px-2 rounded-full font-jet text-xs border-1 border-blue-600"
 }
 
 export const taskColumns: ColumnDef<Task>[] = [

@@ -152,9 +152,7 @@ export default function TermsPage() {
                   If you have questions about these Terms of Service, please contact us at:
                 </p>
                 <div className="mt-3 p-4 bg-bgcol rounded-md">
-                  <p className="text-sm font-sora text-navy"><strong>Email:</strong> [CONTACT EMAIL]</p>
-                  <p className="text-sm font-sora text-navy"><strong>Address:</strong> [BUSINESS ADDRESS]</p>
-                  <p className="text-sm font-sora text-navy"><strong>Website:</strong> [WEBSITE]</p>
+                  <p className="text-sm font-sora text-navy"><strong>Email:</strong>athsnd.dev@gmail.com</p>
                 </div>
               </section>
             </div>

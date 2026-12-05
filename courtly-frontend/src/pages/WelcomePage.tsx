@@ -213,7 +213,7 @@ export default function WelcomePage() {
             <span className="text-lg font-sora text-navy pt-1">Courtly</span>
           </div>
           <p className="text-sm font-sora text-sec-text">
-            © 2024 Courtly. All rights reserved.
+            © {new Date().getFullYear()} Courtly. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <Link to="/privacy" className="text-sm font-sora text-sec-text hover:text-navy transition-all">
@@ -221,9 +221,6 @@ export default function WelcomePage() {
             </Link>
             <Link to="/terms" className="text-sm font-sora text-sec-text hover:text-navy transition-all">
               Terms
-            </Link>
-            <Link to="#" className="text-sm font-sora text-sec-text hover:text-navy transition-all">
-              Contact
             </Link>
           </div>
         </div>

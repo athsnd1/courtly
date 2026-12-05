@@ -80,7 +80,7 @@ export default function AddCasePage() {
     return response.data;
   };
 
-  const { data } = useQuery({
+  useQuery({
     queryKey: ["lawyers", debouncedSearchString],
     queryFn: () => getLawyers(debouncedSearchString),
     enabled: debouncedSearchString.trim().length >= 2,

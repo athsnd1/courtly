@@ -2,12 +2,15 @@ import { createBrowserRouter } from "react-router-dom";
 import { Suspense } from "react";
 import LoadingPage from "@/pages/LoadingPage";
 import WelcomePage from "@/pages/WelcomePage";
-import { DashboardPage, ActivityPage, CalendarPage, CasesPage, NotificationsPage, TasksPage, DocumentsPage, EditCasePage, CaseInfoPage, EditOrgPage, OrgInfoPage, SettingsPage, AddCasePage, SubscriptionsPage } from "./lazy.routes";
+import {
+  DashboardPage, ActivityPage, CalendarPage, CasesPage, NotificationsPage,
+  TasksPage, DocumentsPage, EditCasePage, CaseInfoPage, EditOrgPage, OrgInfoPage,
+  SettingsPage, AddCasePage, SubscriptionsPage, CreateOrgPage
+} from "./lazy.routes";
 import ErrorPage from "@/pages/ErrorPage";
 import DashboardLayout from "@/layouts/DashboardLayout";
 import SignUpPage from "@/pages/SignUpPage";
 import SignInPage from "@/pages/SignInPage";
-import CreateOrgPage from "@/pages/CreateOrgPage";
 import ProtectedRoute from './protected.routes';
 import ChooseOrgPage from "@/pages/ChooseOrgPage";
 import PrivacyPolicyPage from "@/pages/PrivacyPolicyPage";

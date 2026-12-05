@@ -16,7 +16,7 @@ import ConfirmationDialog from "@/components/ConfirmationDialog";
 import viewDocument from "@/api/viewDocument";
 import downloadDocument from "@/api/downloadDocument";
 import changeCaseStatus from "@/api/changeCaseStatus";
-import type { Task, Case, Note, Hearing } from "@/types/case.type";
+import type { Task, Case, Note, Hearing, CaseParty, CaseLawyer, CaseEvent } from "@/types/case.type";
 import deleteCase from "@/api/deleteCase";
 import type { DocType } from "@/types/doc.type";
 import type { CaseNote } from "@/types/note.type";
@@ -624,7 +624,7 @@ export default function CaseInfoPage() {
               </TableHeader>
 
               <TableBody className="h-max">
-                {caseData?.caseGotten.lawyers.map((item: any) => (
+                {caseData?.caseGotten.lawyers.map((item: CaseLawyer) => (
                   <TableRow key={item.lawyerId} className="h-max">
                     <TableCell className="font-sora text-navy">
                       {item.lawyer.name}
@@ -654,14 +654,14 @@ export default function CaseInfoPage() {
               </TableHeader>
 
               <TableBody>
-                {caseData?.caseGotten.caseParties.map((party: any) => (
+                {caseData?.caseGotten.caseParties.map((party: CaseParty) => (
                   <TableRow key={party.id}>
                     <TableCell className="font-sora text-navy">
                       {party.name}
                     </TableCell>
 
                     <TableCell>
-                      <span className={`inline-flex px-2 rounded-full ${PartyColorMappings[party.type]} border border-border font-jet text-xs text-navy`}>
+                      <span className={`inline-flex px-2 rounded-full ${PartyColorMappings[party.type as keyof typeof PartyColorMappings]} border border-border font-jet text-xs text-navy`}>
                         {party.type}
                       </span>
                     </TableCell>
@@ -723,7 +723,7 @@ export default function CaseInfoPage() {
                   </TableHeader>
 
                   <TableBody>
-                    {caseData?.caseGotten.caseEvents.map((eventItem) => (
+                    {caseData?.caseGotten.caseEvents.map((eventItem: CaseEvent) => (
                       <TableRow key={eventItem.id} className="p-4">
                         
                         <TableCell className="text-gray-800 font-sora p-3">{formatDate(eventItem.date)}</TableCell>
@@ -740,7 +740,7 @@ export default function CaseInfoPage() {
                         </TableCell>
 
                         <TableCell className="text-gray-800 font-jet">
-                          <span className={`rounded-full px-3 py-1 ${EventColorMappings[eventItem.type]} border-1 border-border`}>{eventItem.type}</span>
+                          <span className={`rounded-full px-3 py-1 ${EventColorMappings[eventItem.type as keyof typeof EventColorMappings]} border-1 border-border`}>{eventItem.type}</span>
                         </TableCell>
 
                         <TableCell className="text-gray-800 font-sora max-w-prose whitespace-normal">
@@ -878,7 +878,7 @@ export default function CaseInfoPage() {
                   { caseData?.caseGotten.caseTasks.length <= 0 ? (<div className="w-full h-max p-4 bg-cards border-1 border-border rounded-md mt-4"> 
                 <NoCases textToShow="You haven't added any tasks yet" Icon={LuFileText}/>
               </div>
-            ) : caseData?.caseGotten.caseTasks.map((task) => (
+            ) : caseData?.caseGotten.caseTasks.map((task: Task) => (
                   <div key={task.id} className="flex gap-2 border-b-1 border-border pb-2">
 
                     <input type="checkbox" checked={task.status === "COMPLETED"} onChange={() => {changeTaskStatusMutation.mutate({ caseId: caseId as string, taskId: task.id as string, status: task.status === "TODO" ? "COMPLETED" : "TODO"})}} className="text-lg shrink-0 accent-active-dot text-white cursor-pointer"/>
@@ -888,8 +888,8 @@ export default function CaseInfoPage() {
                       <div className={`font-sora w-full ${task.status === "COMPLETED" ? "line-through text-gray-500" : "text-navy"} text-sm`}>{task.title}</div>
                       
                       <div className="w-full flex items-center gap-1 flex-wrap"> 
-                        <span className="font-jet text-xs text-gray-400">Due: {formatDate(task.dueDate)}</span> <span className="text-xs text-gray-400">•</span>
-                        <span className="font-jet text-xs text-gray-400">Assignee: {task.assignee.name}</span>
+                        <span className="font-jet text-xs text-gray-400">Due: {formatDate(task.dueDate!)}</span> <span className="text-xs text-gray-400">•</span>
+                        <span className="font-jet text-xs text-gray-400">Assignee: {task.assignee?.name}</span>
                       </div>
 
                     </div>
@@ -942,7 +942,7 @@ export default function CaseInfoPage() {
               { caseData?.caseGotten.caseNotes <= 0 ? (<div className="w-full h-max p-4 bg-cards border-1 border-border rounded-md mt-4"> 
                 <NoCases textToShow="You haven't made any notes yet" Icon={LuPenLine}/>
               </div>
-            ) : caseData?.caseGotten.caseNotes.map((note) => (
+            ) : caseData?.caseGotten.caseNotes.map((note: Note) => (
                 <div key={note.id} className="flex gap-2 mt-1 border-b-1 border-border pb-2">
 
                   <LuMessageSquare className="text-navy mt-1.5"/>
@@ -968,7 +968,7 @@ export default function CaseInfoPage() {
 
                       <div className="font-jet text-xs text-gray-400 flex items-center gap-1">
                         <LuUser />
-                        <span>{note.author.name}</span>
+                        <span>{note.author?.name}</span>
                       </div>
                     </div>
 

@@ -13,6 +13,7 @@ const EventColorMappings = {
   DOCUMENT_DELETED: "text-red-500 bg-red-50 border-red-500 shrink-0 py-1 px-2 rounded-full font-jet text-xs border-1 border-active",
   NOTE_ADDED: "text-indigo-500 bg-indigo-50 border-indigo-500 shrink-0 py-1 px-2 rounded-full font-jet text-xs border-1 border-active",
   NOTE_DELETED: "text-red-500 bg-red-50 border-red-500 shrink-0 py-1 px-2 rounded-full font-jet text-xs border-1 border-active",
+  ORG_CREATED: "text-teal-500 bg-teal-50 border-teal-500 shrink-0 py-1 px-2 rounded-full font-jet text-xs border-1",
 };
 
 export const activitiesColumns: ColumnDef<CaseEvent>[] = [

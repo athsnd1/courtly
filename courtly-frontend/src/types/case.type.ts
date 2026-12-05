@@ -81,6 +81,8 @@ export interface Case {
 export interface CaseLawyer {
   caseId: string;
   lawyerId: string;
+  lawyer: User;
+  case: Case;
 }
 
 export interface CaseParty {
@@ -110,6 +112,9 @@ export interface CaseEvent {
   description: string;
   createdBy: string;
   date: string;
+  action: string;
+  eventCreator: User;
+  case: Case;
 }
 
 export interface Task {
@@ -172,15 +177,18 @@ export interface FullCase {
   caseNotes: Note[];
 }
 
-export enum NotificationType {
-  CASE_CREATED = "CASE_CREATED",
-  LAWYER_ASSIGNED = "LAWYER_ASSIGNED",
-  TASK_ASSIGNED = "TASK_ASSIGNED",
-  STATUS_CHANGED = "STATUS_CHANGED",
-  HEARING_SCHEDULED = "HEARING_SCHEDULED",
-  DOCUMENT_UPLOADED = "DOCUMENT_UPLOADED",
-  NOTE_ADDED = "NOTE_ADDED",
-}
+export const NotificationType = {
+  CASE_CREATED: "CASE_CREATED",
+  LAWYER_ASSIGNED: "LAWYER_ASSIGNED",
+  TASK_ASSIGNED: "TASK_ASSIGNED",
+  STATUS_CHANGED: "STATUS_CHANGED",
+  HEARING_SCHEDULED: "HEARING_SCHEDULED",
+  DOCUMENT_UPLOADED: "DOCUMENT_UPLOADED",
+  NOTE_ADDED: "NOTE_ADDED",
+} as const;
+
+export type NotificationType =
+  (typeof NotificationType)[keyof typeof NotificationType]
 
 export interface Notification {
   id: string;

@@ -13,6 +13,8 @@ import { enUS } from "date-fns/locale/en-US";
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import { useNavigate } from "react-router-dom";
 
+type CalendarEvent = { title: string; start: Date; end: Date; caseId: string }
+
 export default function CalendarPage() {
 
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -80,7 +82,7 @@ export default function CalendarPage() {
         onView={(newView) => setCurrentView(newView)}
         startAccessor="start"
         endAccessor="end"
-        onSelectEvent={(event) => {navigate(`/dashboard/cases/${event.caseId}`)}}
+        onSelectEvent={(event: CalendarEvent) => {navigate(`/dashboard/cases/${event.caseId}`)}}
         />
 
       </div>

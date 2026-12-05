@@ -75,11 +75,11 @@ export default function SubscriptionsPage() {
           <SubPlanCard 
             amount={5000}
             planName="Pro Plan"
-            onInitiate={handleSubscribe}
+              onInitiate={() => { handleSubscribe(queryClient) }}
           /> : 
           <div className="p4 rounded-md border-1 border-border cursor-pointer bg-cards w-full max-w-[250px] h-full max-h-[300px] flex flex-col items-center justify-center gap-5 hover:opacity-95 hover:scale-101 hover:border-red-500 shadow-sm hover:shadow-lg hover:shadow-red-100 transition-all" onClick={() => setDeleteModalShowing(true)}> 
             <LuCircleX className="bg-red-500 text-white text-3xl rounded-full"/>
-            <span className="font-sora text-2xl text-navy">Cancel Pro</span>
+            <span className="font-sora text-2xl text-navy" >Cancel Pro</span>
           </div>
         }
 

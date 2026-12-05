@@ -6,7 +6,8 @@ export function useSubscription () {
 
     return useQuery({
         queryFn: getSubscription,
-        queryKey: ["subscription"],
+      queryKey: ["subscription"],
+        refetchOnWindowFocus: true,
     });
 
 }
