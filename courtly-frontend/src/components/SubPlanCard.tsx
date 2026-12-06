@@ -1,27 +1,75 @@
-import { TbCurrencyNaira } from "react-icons/tb"
+import { TbCurrencyNaira } from "react-icons/tb";
 
 interface SubPlanCardProps {
-    amount: number;
-    planName: string;
-    onInitiate: () => void;
+  amount: number;
+  planName: string;
+  onInitiate: () => void;
 }
 
-export default function SubPlanCard({ amount, planName, onInitiate }: SubPlanCardProps) {
-
-
+export default function SubPlanCard({
+  amount,
+  planName,
+  onInitiate,
+}: SubPlanCardProps) {
+  const isPro = planName === "Pro Plan";
 
   return (
-    <div className={`w-full max-w-[300px] h-full max-h-[350px] p-4 rounded-4xl bg-cards border-1 ${planName === "Pro Plan" ? "border-green-700" : "border-accent-blue"} flex flex-col gap-4 items-center justify-center cursor-pointer shadow-md hover:scale-101 hover:-translate-y-1 hover:shadow-lg ${planName === "Pro Plan" ? "hover:shadow-green-700" : "hover:shadow-accent-blue"} transition-all`} onClick={onInitiate}>
+    <button
+      type="button"
+      onClick={onInitiate}
+      className={`group relative flex w-full max-w-[320px] flex-col items-center rounded-3xl border bg-cards p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 cursor-pointer ${
+        isPro
+          ? "border-green-700/50 hover:border-green-700 focus-visible:ring-green-700"
+          : "border-accent-blue/40 hover:border-accent-blue focus-visible:ring-accent-blue"
+      }`}
+    >
+      {isPro && (
+        <span className="absolute -top-3 rounded-full bg-green-700 px-4 py-1 text-xs font-semibold text-white shadow-sm">
+          RECOMMENDED
+        </span>
+      )}
 
-      {
-        planName === "Pro Plan" && 
-        <p className={`${planName === "Pro Plan" ? "bg-red-700" : "text-white bg-accent-blue"} py-2 px-3 rounded-full font-jet text-white text-lg flex items-center line-through`}>₦{10000}</p>
-      }
+      <h2
+        className={`mt-2 font-sora text-xl font-semibold ${
+          isPro ? "text-green-700" : "text-accent-blue"
+        }`}
+      >
+        {planName}
+      </h2>
 
-      <p className={`${planName === "Pro Plan" ? "bg-green-700" : "text-white bg-accent-blue"} py-2 px-3 rounded-full font-jet text-white text-2xl flex items-center`}><TbCurrencyNaira />{amount === 0 ? amount + ".00" : amount}</p>
-    
-      <h1 className={`${planName === "Pro Plan" ? "text-green-700" : "text-accent-blue"} font-sora text-2xl`}>{planName}</h1>
+      <div className="my-6 flex flex-col items-center gap-2">
+        {isPro && (
+          <p className="flex items-center text-sm text-gray-400 line-through">
+            <TbCurrencyNaira />
+            10,000
+          </p>
+        )}
 
-    </div>
-  )
+        <div className="flex items-center gap-1">
+          <TbCurrencyNaira
+            className={`text-3xl ${
+              isPro ? "text-green-700" : "text-accent-blue"
+            }`}
+          />
+          <span className="font-jet text-4xl font-bold text-textcol">
+            {amount.toLocaleString("en-NG")}
+          </span>
+        </div>
+
+        <span className="text-sm text-gray-500">
+          {amount === 0 ? "Free forever" : "per month"}
+        </span>
+      </div>
+
+      <div
+        className={`mt-auto w-full rounded-xl py-3 text-sm font-semibold text-white transition-colors ${
+          isPro
+            ? "bg-green-700 group-hover:bg-green-800"
+            : "bg-accent-blue group-hover:opacity-90"
+        }`}
+      >
+        {amount === 0 ? "Get started" : "Subscribe now"}
+      </div>
+    </button>
+  );
 }

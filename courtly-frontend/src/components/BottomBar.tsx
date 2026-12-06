@@ -5,7 +5,7 @@ import { GiGreekTemple } from "react-icons/gi";
 export default function BottomBar() {
 
   return (
-    <div className="h-[60px] bg-cards border-t-1 border-border fixed left-0 bottom-0 right-0 flex items-center justify-center gap-1 xs:gap-4 p-3 sm:hidden z-9999">
+    <div className="h-[60px] bg-cards border-t-1 border-border fixed left-0 bottom-0 right-0 flex items-center justify-center gap-1 xs:gap-6 p-3 sm:hidden z-9999">
 
         <NavLink className={({ isActive }) => `w-max p-2 rounded-md flex flex-col items-center gap-0.5 relative hover:text-navy  ${isActive ? "text-navy before:inline-block before:absolute before:-top-0.75 before:w-full before:h-1 before:bg-navy before:rounded-b-md" : "text-sec-text"} transition-all`} end={true} to="">
             <LuLayoutDashboard className="text-lg"/>

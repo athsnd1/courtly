@@ -68,7 +68,7 @@ export default function SubscriptionsPage() {
       <div className="mt-10 mb-8 font-sora text-xl text-sec-navy">Your available plans</div>
 
 
-      <div className="flex flex-col gap-10 w-full h-full sm:flex-row">
+      <div className="flex flex-col gap-10 w-full h-max sm:flex-row">
 
         {
           !isPro ? 
