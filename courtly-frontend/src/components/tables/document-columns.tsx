@@ -29,6 +29,6 @@ export const documentColumns: ColumnDef<DocType>[] = [
   {
     accessorKey: "dateCreated",
     header: "Date Added",
-    cell: ({ row }) => formatDate(row.original.dateCreated.toISOString()),
+    cell: ({ row }) => formatDate(row.original.dateCreated),
   },
 ];

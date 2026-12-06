@@ -8,5 +8,5 @@ export interface DocType {
   path: string;
   type: string;
   size: string;
-  dateCreated: Date;
+  dateCreated: string;
 }
