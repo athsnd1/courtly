@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { LuBriefcaseBusiness, LuFileText, LuLayoutDashboard, LuSquareCheckBig} from "react-icons/lu";
-import { GiGreekTemple } from "react-icons/gi";
+import { HiOutlineBadgeCheck } from "react-icons/hi";
 
 export default function BottomBar() {
 
@@ -27,9 +27,9 @@ export default function BottomBar() {
             <span className="text-sm">Docs</span>
         </NavLink>
 
-        <NavLink className={({ isActive }) => `w-max p-2 rounded-md flex flex-col items-center gap-0.5 relative hover:text-navy  ${isActive ? "text-navy before:inline-block before:absolute before:-top-0.75 before:w-full before:h-1 before:bg-navy before:rounded-b-md" : "text-sec-text"} transition-all`} to="organization" title="Organization">
-            <GiGreekTemple className="text-lg"/>
-            <span className="text-sm">Firm</span>
+        <NavLink className={({ isActive }) => `w-max p-2 rounded-md flex flex-col items-center gap-0.5 relative hover:text-navy  ${isActive ? "text-navy before:inline-block before:absolute before:-top-0.75 before:w-full before:h-1 before:bg-navy before:rounded-b-md" : "text-sec-text"} transition-all`} to="subscriptions" title="Subscriptions">
+            <HiOutlineBadgeCheck className="text-lg"/>
+            <span className="text-sm">Pro</span>
         </NavLink>
 
     </div>
