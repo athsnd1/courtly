@@ -25,7 +25,8 @@ export async function handleSub (subData: { email: string, orgId: string }) {
             {
                 email,
                 plan: process.env.PAYSTACK_PRO_PLAN_CODE,
-                reference
+                reference,
+                callback_url: "https://courtly-orcin.vercel.app/dashboard/subscriptions",
             },
             {
                 headers: {
