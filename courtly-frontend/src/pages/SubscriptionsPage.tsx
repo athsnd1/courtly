@@ -57,7 +57,7 @@ export default function SubscriptionsPage() {
 
       <Breadcrumb firstPage="Dashboard" secondPage="Subscriptions"/>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 flex-wrap">
         <PageInfo page_name="Subscriptions" page_summary="Manage your subscriptions."/>
         {
           isPro ? <div className="bg-green-700 text-white rounded-full font-jet py-1 px-3">Pro Plan</div> : 
