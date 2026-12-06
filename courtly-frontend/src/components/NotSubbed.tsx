@@ -15,16 +15,16 @@ export default function NotSubbed() {
             <FaCrown size={28} />
           </div>
   
-          <h2 className="mb-2 text-2xl font-bold text-gray-900 dark:text-white">
+          <h2 className="mb-2 text-2xl font-bold text-gray-900 dark:text-white font-bric">
             Unlock Courtly Pro
           </h2>
   
-          <p className="mb-6 text-sm leading-6 text-gray-500 dark:text-gray-400">
+          <p className="mb-6 text-sm leading-6 text-gray-500 dark:text-gray-400 font-sora">
             You haven't subscribed to Pro yet. Subscribe to Courtly Pro to
             access this feature and get the most out of your workspace.
           </p>
   
-          <div className="mb-6 flex items-center justify-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+          <div className="mb-6 flex items-center justify-center gap-2 text-sm text-gray-500 dark:text-gray-400 font-jet">
             <FaLock size={13} />
             <span>This feature is available to Pro subscribers only.</span>
           </div>
@@ -33,7 +33,7 @@ export default function NotSubbed() {
             onClick={() => {
               navigate("/dashboard/subscriptions")
             }}
-            className="cursor-pointer flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"
+            className="cursor-pointer flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 font-sora"
           >
             Subscribe to Pro
             <FiArrowRight size={17} />
