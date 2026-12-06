@@ -192,7 +192,7 @@ export default function NotificationsPage() {
       {unreadSelected && 
       <div className="mt-6 flex flex-col gap-2 h-full max-h-[500px] overflow-y-auto">
 
-        {notifications.length > 0 && notifications.unreadCount > 0 ? notifications.filter((notif: Notification) => notif.read === false).map((notif: Notification) => {
+        {notifications?.length > 0 && notifications.unreadCount > 0 ? notifications.filter((notif: Notification) => notif.read === false).map((notif: Notification) => {
           const config = notificationConfig[notif.type];
           const Icon = config.icon;
 

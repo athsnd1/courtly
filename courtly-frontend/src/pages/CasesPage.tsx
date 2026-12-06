@@ -56,7 +56,7 @@ export default function CasesPage() {
 
         <div className="font-sora text-prim-text mb-4">My Cases</div>
 
-        {cases ? <DataTable columns={caseColumns} data={cases} onRowClick={(caseItem) => navigate(`/dashboard/cases/${caseItem.id}`)}/> : 
+        {cases.length > 0 ? <DataTable columns={caseColumns} data={cases} onRowClick={(caseItem) => navigate(`/dashboard/cases/${caseItem.id}`)}/> : 
         <div className="w-full h-max p-4 bg-cards border-1 border-border rounded-md mt-4"> 
           <NoCases textToShow="You haven't created any cases yet"/>
         </div>}

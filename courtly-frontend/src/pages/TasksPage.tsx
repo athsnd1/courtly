@@ -55,7 +55,7 @@ export default function TasksPage() {
 
           <div className="font-sora text-navy mb-4">My Tasks</div>
 
-          {tasks ? <DataTable columns={taskColumns} data={tasks}/> : 
+          {tasks?.length > 0 ? <DataTable columns={taskColumns} data={tasks}/> : 
           <div className="w-full h-max p-4 bg-cards border-1 border-border rounded-md mt-4"> 
             <NoCases textToShow="You haven't created any tasks yet"/>
           </div>}
@@ -70,7 +70,7 @@ export default function TasksPage() {
 
             <div className="font-sora text-navy mb-2">Due Soon</div>
 
-            {tasksDue ?
+            {tasksDue?.length > 0 ?
 
               <div className="flex flex-col gap-4 border-1 border-border p-3 rounded-md">
 

@@ -41,10 +41,6 @@ export default function ActivityPage() {
     return <LoadingPage />;
   }
 
-  if (isSubError) {
-    return <ErrorPage />
-  }
-
 
   return (
     <div className="w-full h-full mb-50 pb-100">

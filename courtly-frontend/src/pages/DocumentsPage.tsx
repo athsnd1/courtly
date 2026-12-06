@@ -56,7 +56,7 @@ export default function DocumentsPage() {
 
           <div className="font-sora text-navy mb-4">My Documents</div>
 
-          {documents ? <DataTable columns={documentColumns} data={documents}/> : 
+          {documents?.length > 0 ? <DataTable columns={documentColumns} data={documents}/> : 
           <div className="w-full h-max p-4 bg-cards border-1 border-border rounded-md mt-4"> 
             <NoCases textToShow="You haven't added any document yet"/>
           </div>}
@@ -70,7 +70,7 @@ export default function DocumentsPage() {
 
             <div className="font-sora text-navy mb-4">Recently Added</div>
 
-            {recentDocs ?
+            {recentDocs?.length > 0 ?
 
             <div className="flex flex-col gap-4">
                 {recentDocs.map((doc: Document) => (

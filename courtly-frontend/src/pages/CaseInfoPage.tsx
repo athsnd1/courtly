@@ -98,6 +98,14 @@ export default function CaseInfoPage() {
     }
   }, [isError, error]);
 
+  useEffect(() => {
+    const firstLawyerId = caseData?.caseGotten.lawyers[0]?.lawyerId;
+  
+    if (firstLawyerId && !taskData.assignedTo) {
+      setTaskData((prev) => ({ ...prev, assignedTo: firstLawyerId }));
+    }
+  }, [caseData, taskData.assignedTo]);
+
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const allowedTypes = [
@@ -914,7 +922,7 @@ export default function CaseInfoPage() {
                 <div className="flex items-center gap-1 w-full mt-1 overflow-x-auto">
                   <span className="font-sora text-sm text-sec-navy">Assign to:</span>
                   <select className="font-sora border-1 border-border bg-bgcol p-1 rounded-md cursor-pointer hover:border-active-dot focus:border-active-dot transition-all text-sec-navy text-sm" value={taskData.assignedTo} onChange={(e) => {setTaskData((prev) => ({...prev, assignedTo: e.target.value}))}}>
-                    {caseData?.caseGotten.lawyers.map((lawyer: any) => (
+                    {caseData?.caseGotten.lawyers.map((lawyer: CaseLawyer) => (
                       <option key={lawyer.lawyerId} value={lawyer.lawyerId} className="">{lawyer.lawyer.name} ({lawyer.lawyer.email})</option>
                     ))}
                   </select>
