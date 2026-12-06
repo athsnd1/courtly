@@ -56,12 +56,12 @@ export default function WelcomePage() {
               </div>
               
               <h1 className="text-4xl md:text-5xl font-sora font-semibold text-navy leading-tight">
-                Modern Case Management for Legal Professionals
+                Case Management Software for Law Firms
               </h1>
               
               <p className="text-lg font-sora text-sec-text leading-relaxed">
-                Streamline your legal practice with powerful tools for case tracking, document management, 
-                hearing scheduling, and team collaboration. Built for modern law firms.
+                Courtly helps law firms track cases, schedule court hearings, manage legal documents,
+                and collaborate as a team, all in one place.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
@@ -87,7 +87,7 @@ export default function WelcomePage() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="relative"
             >
-              <div className="bg-cards border-1 border-border rounded-lg p-6 shadow-lg">
+              <div aria-hidden="true" className="bg-cards border-1 border-border rounded-lg p-6 shadow-lg">
                 <div className="flex items-center gap-2 mb-4">
                   <div className="w-3 h-3 rounded-full bg-icon-green"></div>
                   <div className="w-3 h-3 rounded-full bg-icon-red"></div>
@@ -134,7 +134,7 @@ export default function WelcomePage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-sora font-semibold text-navy mb-4">
-              Everything You Need to Manage Your Practice
+              Everything Your Law Firm Needs to Manage Cases, Hearings and Documents
             </h2>
             <p className="text-lg font-sora text-sec-text max-w-2xl mx-auto">
               Comprehensive tools designed specifically for legal professionals to streamline workflows and improve productivity.
@@ -197,7 +197,7 @@ export default function WelcomePage() {
       <section className="py-20 px-6 bg-navy">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-sora font-semibold text-cards mb-4">
-            Ready to Transform Your Legal Practice?
+            Ready to Manage Your Law Firm Better?
           </h2>
           <p className="text-lg font-sora text-sec-text mb-8 max-w-2xl mx-auto">
             Start managing your legal practice more efficiently with Courtly's comprehensive case management tools.

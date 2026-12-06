@@ -5,7 +5,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 import LoadingPage from "./LoadingPage";
-import ErrorPage from "./ErrorPage";
 import DataTable from "@/components/DataTable";
 import { activitiesColumns } from "@/components/tables/activities-columns";
 import NoCases from "@/components/NoCases";

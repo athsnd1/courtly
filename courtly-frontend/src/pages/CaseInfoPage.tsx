@@ -695,7 +695,7 @@ export default function CaseInfoPage() {
           {/* Documents */}
           <div className="flex flex-col bg-cards border-1 border-border w-full rounded-md mt-4 p-4 max-h-[350px] overflow-y-auto">
 
-            <div className="flex items-center justify-between w-full">
+            <div className="flex items-center justify-between w-full flex-wrap">
               <div className="font-sora text-navy">Documents</div>
               
               <button className="max-w-[109px] bg-sec-navy font-jet hover:opacity-95 hover:scale-99 cursor-pointer text-white transition-all justify-center rounded-md py-1 px-3 text-sm flex items-center gap-1 disabled:bg-gray-400" onClick={() => {fileInputRef.current!.click()}} disabled={caseData?.caseGotten.status === "CLOSED"}>
@@ -763,7 +763,7 @@ export default function CaseInfoPage() {
                           <span className={`rounded-full px-3 py-1 ${EventColorMappings[eventItem.type as keyof typeof EventColorMappings]} border-1 border-border`}>{eventItem.type}</span>
                         </TableCell>
 
-                        <TableCell className="text-gray-800 font-sora max-w-prose whitespace-normal">
+                        <TableCell className="text-gray-800 font-sora shrink-0">
                           {eventItem.action}
                         </TableCell>
 
@@ -866,7 +866,7 @@ export default function CaseInfoPage() {
               <div className="font-sora text-navy">Quick Actions</div>
 
               <div className="flex flex-col gap-2 w-full mt-4">
-                <div className="flex items-center gap-2 w-full border-b-1 border-border pb-4">
+                <div className="flex items-center gap-2 w-full border-b-1 border-border pb-4 flex-wrap">
                   <button className="w-full bg-red-500 flex items-center gap-1 font-sora hover:opacity-95 hover:scale-99 cursor-pointer text-white transition-all justify-center rounded-md py-2 px-3 text-sm " onClick={() => {setCaseToDelete(caseData?.caseGotten)}}>
                     <LuTrash2 /> <span>Delete Case</span>
                   </button>
@@ -924,14 +924,14 @@ export default function CaseInfoPage() {
 
               <div className="flex flex-col sm:flex-row flex-wrap w-full justify-between h-max gap-1">
 
-                <div className="flex items-center gap-2 w-full">
+                <div className="flex items-center gap-2 w-full flex-wrap">
                   
                   <span className="font-sora text-sm text-sec-navy">Set due date:</span>
                   <input type="date" className="font-sora border-1 border-border bg-bgcol p-1 rounded-md cursor-pointer hover:border-active-dot focus:border-active-dot transition-all text-sec-navy text-sm" value={taskData.dueDate} onChange={(e) => {setTaskData((prev) => ({...prev, dueDate: e.target.value}))}}/>
                   
                 </div>
 
-                <div className="flex items-center gap-1 w-full mt-1 overflow-x-auto">
+                <div className="flex items-center gap-1 w-full mt-1 overflow-x-auto flex-wrap">
                   <span className="font-sora text-sm text-sec-navy">Assign to:</span>
                   <select className="font-sora border-1 border-border bg-bgcol p-1 rounded-md cursor-pointer hover:border-active-dot focus:border-active-dot transition-all text-sec-navy text-sm" value={taskData.assignedTo} onChange={(e) => {setTaskData((prev) => ({...prev, assignedTo: e.target.value}))}}>
                     {caseData?.caseGotten.lawyers.map((lawyer: CaseLawyer) => (
@@ -1004,7 +1004,7 @@ export default function CaseInfoPage() {
 
             <form className="w-full" onSubmit={(e) => createNoteMutation.mutate({event: e, caseId: caseId as string, note: noteData.note, visibility: noteData.visibility})}>
 
-              <div className="flex items-center justify-between w-full mt-4">
+              <div className="flex flex-wrap items-center justify-between w-full mt-4">
                 <span className="font-sora text-sm text-sec-navy">Set note visibility:</span>
                 <select value={noteData.visibility} 
                   onChange={(e) => {

@@ -3,11 +3,20 @@ import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import path from 'path';
 import { VitePWA } from "vite-plugin-pwa";
+import Sitemap from 'vite-plugin-sitemap';
+
+//! add site to google search console to complete seo
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(),
     tailwindcss(),
+    Sitemap({
+      hostname: 'https://courtly-orcin.vercel.app',
+      dynamicRoutes: ['/', '/sign-up', '/sign-in', '/privacy', '/terms'],
+      generateRobotsTxt: true,
+      robots: [{ userAgent: '*', allow: '/', disallow: ['/dashboard'] }],
+    }),
     VitePWA({
       strategies: 'generateSW',
       injectRegister: 'auto',
