@@ -43,7 +43,7 @@ export const activitiesColumns: ColumnDef<CaseEvent>[] = [
     accessorKey: "action",
     header: "Action",
     cell: ({ row }) => (
-        <span className="shrink whitespace-normal">
+        <span className="shrink-0">
             {row.original.action}
         </span>
     )
