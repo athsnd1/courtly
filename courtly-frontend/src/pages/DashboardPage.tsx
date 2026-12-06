@@ -22,6 +22,7 @@ import getHearings from "@/api/getHearings";
 import { activitiesColumns } from "@/components/tables/activities-columns";
 import NotSubbed from "@/components/NotSubbed";
 import { useSubscription } from "@/hooks/useSubscription";
+import { BiBarChart } from "react-icons/bi";
 
 
 export default function DashboardPage() {
@@ -92,15 +93,24 @@ export default function DashboardPage() {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-4 mt-4 mb-4">
-        <StatsCard title="Active Cases" value={numCases || 0} Icon={LuFolderClock} firstTwo={true} />
-
-        <StatsCard title="Upcoming Hearings" value={numHearings || 0} Icon={LuAlarmClock} firstTwo={true} />
-
-        <StatsCard title="Pending Tasks" value={numTasks || 0} Icon={LuList} firstTwo={false} />
-
-        <StatsCard title="Documents Uploaded" value={numDocs || 0} Icon={LuFileArchive} firstTwo={false} />
-      </div>
+      {
+        !numCases ?
+        <div className="w-full h-max p-4 bg-cards border-1 border-border rounded-md mt-4">
+          <NoCases textToShow="No stats to show yet. Create a case to view your case stats" Icon={BiBarChart} />
+        </div>
+           :
+        (<div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-4 mt-4 mb-4">
+          <StatsCard title="Active Cases" value={numCases || 0} Icon={LuFolderClock} firstTwo={true} />
+  
+          <StatsCard title="Upcoming Hearings" value={numHearings || 0} Icon={LuAlarmClock} firstTwo={true} />
+  
+          <StatsCard title="Pending Tasks" value={numTasks || 0} Icon={LuList} firstTwo={false} />
+  
+          <StatsCard title="Documents Uploaded" value={numDocs || 0} Icon={LuFileArchive} firstTwo={false} />
+          </div>)   
+      }
+      
+      
 
       <div className="flex flex-col md:flex-row gap-6 flex-wrap">
         <div className="flex flex-col gap-4 w-full">

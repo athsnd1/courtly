@@ -29,7 +29,7 @@ export default function DashboardLayout() {
 
         <Sidebar />
 
-        <div className="h-full flex-1 flex flex-col bg-bgcol min-w-0 sm:ml-[180px] shrink-0 pb-6">
+        <div className="h-full flex-1 flex flex-col bg-bgcol min-w-0 sm:ml-[180px] shrink-0 pb-10 sm:pb-2">
             <Navbar />
             
             <div className="flex-1 h-max overflow-y-auto p-4 mb-5">

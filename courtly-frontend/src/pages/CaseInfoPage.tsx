@@ -37,6 +37,8 @@ import { type HearingData, hearingSchema } from "@/validators/hearing.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import createHearing from "@/api/createHearing";
 import deleteCaseHearing from "@/api/deleteCaseHearing";
+import NotSubbed from "@/components/NotSubbed";
+import { useSubscription } from "@/hooks/useSubscription";
 
 const EventColorMappings = {
   CASE_CREATED: "text-blue-500 bg-blue-50 border-blue-500",
@@ -91,6 +93,14 @@ export default function CaseInfoPage() {
     queryFn: () => getCase(caseId!),
     enabled: !!caseId
   });
+
+  const {
+    data: subscription,
+    isPending: isSubPending,
+  } = useSubscription();
+
+  const isPro = subscription?.orgPlan === "PRO" &&
+                subscription?.orgPlanStatus === "ACTIVE";
 
   useEffect(() => {
     if (isError && error) {
@@ -500,13 +510,14 @@ export default function CaseInfoPage() {
     createHearingMutation.mutate({ hearingData: data, caseId: caseId! });
   }
 
-  if (isPending) {
+  if (isPending || isSubPending) {
     return <LoadingPage />;
   }
 
   if (isError) {
     return <ErrorPage errorText={error.message}/>;
   }
+
 
   return (
     <div className="w-full h-full pb-20">
@@ -712,9 +723,10 @@ export default function CaseInfoPage() {
 
           {/* Recent Activity */}
           <div className="flex flex-col bg-cards border-1 border-border p-4 w-full h-max rounded-md mt-4">
-              <div className="font-sora text-navy">Recent Activity</div>
-
-              {caseData?.caseGotten.caseDocuments.length <= 0 ?
+            <div className="font-sora text-navy">Recent Activity</div>
+            
+            {!isPro ? <NotSubbed /> :
+            caseData?.caseGotten.caseEvents.length <= 0 ?
                 (<div className="w-full h-max p-4 bg-cards border-1 border-border rounded-md mt-4"> 
                     <NoCases textToShow="No recent activity to report" Icon={LuActivity}/>
                   </div>

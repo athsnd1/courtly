@@ -1,9 +1,24 @@
 import { GiScales, GiGreekTemple } from "react-icons/gi";
 import { LuBriefcaseBusiness, LuCalendarDays, LuFileText, LuSquareCheckBig, LuArrowRight } from "react-icons/lu";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
+import { useAuth } from "@clerk/react";
+import { useEffect } from "react";
 
 export default function WelcomePage() {
+
+  const { isSignedIn } = useAuth();
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+
+    if (isSignedIn) {
+      navigate("/dashboard");
+    }
+    
+  }, [isSignedIn, navigate]);
+  
   return (
     <div className="min-h-screen bg-bgcol">
       {/* Navigation */}
