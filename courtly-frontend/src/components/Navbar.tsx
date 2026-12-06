@@ -51,8 +51,8 @@ export default function Navbar() {
     <div className="h-[60px] bg-cards border-b-1 border-border fixed top-0 left-0 sm:left-[180px] right-0 flex items-center justify-start p-3 z-[9999]">
 
         <div className="flex items-center gap-1 sm:hidden">
-            <GiScales className="text-xl text-sec-navy"/>
-            <span className="text-lg font-sora text-sec-navy pt-1">Courtly</span>
+            <GiScales className="text-2xl text-sec-navy"/>
+            <span className="text-2xl font-sora text-sec-navy pt-1">Courtly</span>
         </div>
 
         <div className="w-full max-w-[400px] h-full hidden xs:flex items-center gap-2 border-1 border-border rounded-sm p-2 focus-within:border-logo transition-all ml-4" ref={searchRef}>
