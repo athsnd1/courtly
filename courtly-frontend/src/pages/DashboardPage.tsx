@@ -130,7 +130,7 @@ export default function DashboardPage() {
             <div className="font-sora text-navy mb-4">Recent Activity</div>
 
             {!isPro ? <NotSubbed /> :
-              activities?.events ? <DataTable columns={activitiesColumns} data={activities?.events} /> :
+              activities?.events.length > 0 ? <DataTable columns={activitiesColumns} data={activities?.events} /> :
                 <div className="w-full h-max p-4 bg-cards border-1 border-border rounded-md mt-4">
                   <NoCases textToShow="No activities to report yet" />
                 </div>}

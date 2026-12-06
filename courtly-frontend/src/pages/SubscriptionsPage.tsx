@@ -77,9 +77,15 @@ export default function SubscriptionsPage() {
             planName="Pro Plan"
               onInitiate={() => { handleSubscribe(queryClient) }}
           /> : 
-          <div className="p4 rounded-md border-1 border-border cursor-pointer bg-cards w-full max-w-[250px] h-full max-h-[300px] flex flex-col items-center justify-center gap-5 hover:opacity-95 hover:scale-101 hover:border-red-500 shadow-sm hover:shadow-lg hover:shadow-red-100 transition-all" onClick={() => setDeleteModalShowing(true)}> 
-            <LuCircleX className="bg-red-500 text-white text-3xl rounded-full"/>
-            <span className="font-sora text-2xl text-navy" >Cancel Pro</span>
+          <div
+            className="group w-full max-w-[250px] p-4 rounded-xl border-1 border-border bg-cards cursor-pointer flex flex-col items-center justify-center gap-4 shadow-sm hover:-translate-y-0.5 hover:border-red-500 hover:shadow-sm hover:shadow-red-100 transition-all duration-200"
+            onClick={() => setDeleteModalShowing(true)}
+          >
+            <div className="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center group-hover:bg-red-100 transition-colors">
+              <LuCircleX className="text-red-500 text-3xl" />
+            </div>
+          
+            <span className="font-sora text-xl text-navy">Cancel Pro</span>
           </div>
         }
 
