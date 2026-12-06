@@ -12,6 +12,7 @@ import toast from "react-hot-toast";
 import { ClipLoader } from "react-spinners";
 import { useNavigate } from "react-router-dom";
 import useDebounce from "@/hooks/useDebounce";
+import ConfirmationDialog from "@/components/ConfirmationDialog";
 
 interface Lawyer {
   id: string;
@@ -35,6 +36,8 @@ export default function AddCasePage() {
   const [showOptions, setShowOptions] = useState(false);
 
   const [searchString, setSearchString] = useState("");
+
+  const [cancelCaseCreation, setCancelCaseCreation] = useState(false);
 
   const debouncedSearchString = useDebounce(searchString, 500);
 
@@ -151,6 +154,15 @@ export default function AddCasePage() {
   return (
     <div className="h-full w-full">
 
+      {
+        cancelCaseCreation &&
+        <ConfirmationDialog 
+        closeDialogFunc={() => {setCancelCaseCreation(false)}} 
+        dialogActionFunc={() => {navigate("/dashboard/cases")}} actionText="Are you sure you want to stop working on this case?" firstBtnText="Yes" 
+        secBtnText="No"
+          />
+      }
+
       <Breadcrumb firstPage="Dashboard" secondPage="Add Case"/>
 
       <PageInfo page_name="Add New Case" page_summary="Create and organize a new legal case."/>
@@ -257,7 +269,7 @@ export default function AddCasePage() {
           <div className="flex items-center justify-between">
             <label className="font-sora text-sec-navy text-lg">Case Parties</label>
 
-            <button type="button" className="flex items-center gap-1 bg-prim-text py-1.5 px-2 rounded-md text-white hover:opacity-95 hover:scale-99 cursor-pointer transition-all" onClick={() => {append({
+            <button type="button" className="flex items-center gap-1 bg-prim-text py-1.5 px-2 rounded-md text-white hover:opacity-95 hover:scale-99 cursor-pointer transition-all font-sora" onClick={() => {append({
               name: "", type: "PLAINTIFF"
             })}}>
               <LuPlus />
@@ -310,7 +322,7 @@ export default function AddCasePage() {
         </div>
 
         <div className="flex items-center gap-2 w-full mt-4 pb-20 sm:pb-5">
-          <button type="button" className="bg-border p-2 rounded-md font-sora hover:scale-99 hover:opacity-95 cursor-pointer flex items-center gap-1 transition-all">
+          <button type="button" className="bg-border p-2 rounded-md font-sora hover:scale-99 hover:opacity-95 cursor-pointer flex items-center gap-1 transition-all" onClick={() => {setCancelCaseCreation(true)}}>
             <LuX />
             <span>Cancel</span>
           </button>
