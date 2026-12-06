@@ -175,11 +175,11 @@ export default function NotificationsPage() {
 
         {
           notifNotSeen && 
-          <div className="bg-active-bg flex items-center gap-3 py-1 px-2 font-jet text-active text-xs rounded-md border-1 border-active ml-1">
+          <div className="bg-active-bg flex items-center gap-3 py-2 px-4 font-jet text-active text-sm rounded-md border-1 border-active ml-1 mt-2.5">
             <span>Click on a notification to mark it as read and visit the related case</span>
 
             <div 
-              className="cursor-pointer p-1 hover:bg-active hover:opacity-50 rounded-sm hover:text-white"
+              className="cursor-pointer p-1 hover:bg-active hover:opacity-50 rounded-sm hover:text-white text-lg"
               onClick={() => { setNotifNotSeen(false); localStorage.setItem("notifNotSeen", JSON.stringify(false)); }}
             > 
               <LuX />
